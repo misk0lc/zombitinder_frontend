@@ -1,0 +1,79 @@
+<div class="swipe-page">
+  @if (myStatus() === 'dead') {
+    <div class="dead-locked animate-in">
+      <span class="dead-icon">☠️</span>
+      <h2>Te halott vagy</h2>
+      <p>A holtak nem swipe-olnak. Senki sem lát téged, és te sem találhatsz partnert.</p>
+      <p class="sub">Változtasd meg a státuszod a profilban, ha feltámadtál.</p>
+    </div>
+  } @else if (loading()) {
+    <div class="loader">
+      <div class="spinner"></div>
+      <p>Profilok keresése...</p>
+    </div>
+  } @else if (profiles().length === 0) {
+    <div class="empty-state animate-in">
+      <span class="empty-icon">🪦</span>
+      <h2>Nincs több profil</h2>
+      <p>Mindenkit végigsúroltak... Gyere vissza később!</p>
+    </div>
+  } @else {
+    <div class="swipe-container animate-in">
+      <div class="card" [class.swipe-left]="swipeAnim() === 'left'" [class.swipe-right]="swipeAnim() === 'right'" [class.is-dead]="currentProfile()?.status === 'dead'">
+        <div class="card-image">
+          <img [src]="currentProfile()?.image_url || 'https://api.dicebear.com/7.x/bottts-neutral/svg?seed=' + currentProfile()?.nickname" [alt]="currentProfile()?.nickname">
+          <div class="card-badge" [class.zombie]="currentProfile()?.type === 'zombie'" [class.survivor]="currentProfile()?.type === 'survivor'">
+            {{ currentProfile()?.type === 'zombie' ? '🧟 Zombi' : '🏃 Túlélő' }}
+          </div>
+          @if (currentProfile()?.status === 'dead') {
+            <div class="dead-stamp">☠️ ELHUNYT</div>
+          }
+        </div>
+        <div class="card-info">
+          <h2>{{ currentProfile()?.nickname }}
+            @if (currentProfile()?.age) {
+              <span class="age">, {{ currentProfile()?.age }}</span>
+            }
+          </h2>
+          @if (currentProfile()?.bio) {
+            <p class="bio">{{ currentProfile()?.bio }}</p>
+          }
+          <div class="status-badge" [class.undead]="currentProfile()?.status === 'undead'" [class.alive]="currentProfile()?.status === 'alive'" [class.dead]="currentProfile()?.status === 'dead'">
+            {{ currentProfile()?.status === 'undead' ? '💀 Élőhalott' : currentProfile()?.status === 'dead' ? '☠️ Halott' : '💚 Életben' }}
+          </div>
+          @if (currentProfile()?.status === 'dead') {
+            <p class="dead-notice">Ez a személy már nem él — nem tudod matchelni.</p>
+          }
+        </div>
+      </div>
+      <div class="swipe-buttons">
+        <button class="swipe-btn dislike" (click)="onSwipe('dislike')" [disabled]="swiping()">
+          <span>👎</span>
+          <small>Nem kérem</small>
+        </button>
+        @if (currentProfile()?.status !== 'dead') {
+          <button class="swipe-btn like" (click)="onSwipe('like')" [disabled]="swiping()">
+            <span>👍</span>
+            <small>Harapnám!</small>
+          </button>
+        } @else {
+          <button class="swipe-btn skip-dead" (click)="onSwipe('dislike')" [disabled]="swiping()">
+            <span>🕯️</span>
+            <small>Tovább</small>
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  @if (matchPopup()) {
+    <div class="match-overlay" (click)="matchPopup.set(false)">
+      <div class="match-popup animate-in">
+        <span class="match-icon">💘</span>
+        <h2>MATCH!</h2>
+        <p>Kölcsönös a vonzalom... vagy az éhség!</p>
+        <button class="btn-primary" (click)="matchPopup.set(false)">Tovább</button>
+      </div>
+    </div>
+  }
+</div>

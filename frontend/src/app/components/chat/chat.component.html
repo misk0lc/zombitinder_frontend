@@ -1,0 +1,51 @@
+<div class="chat-page">
+  <div class="chat-header animate-in">
+    <button class="back-btn" (click)="goBack()">←</button>
+    @if (match()) {
+      <div class="chat-partner">
+        <img [src]="match()!.other_user.profile?.image_url || 'https://api.dicebear.com/7.x/bottts-neutral/svg?seed=' + match()!.other_user.name" alt="">
+        <div>
+          <h3>{{ match()!.other_user.profile?.nickname || match()!.other_user.name }}</h3>
+          <span class="partner-type">{{ match()!.other_user.profile?.type === 'zombie' ? '🧟 Zombi' : '🏃 Túlélő' }}</span>
+        </div>
+      </div>
+      @if (canEat()) {
+        <button class="eat-btn" (click)="onEat()" [disabled]="eating()">🍖 Megevés</button>
+      }
+    }
+  </div>
+
+  <div class="messages-container" #messagesContainer>
+    @if (loading()) {
+      <div class="loader"><div class="spinner"></div></div>
+    } @else {
+      @for (msg of messages(); track msg.id) {
+        <div class="message" [class.own]="msg.sender_id === myId()" [class.other]="msg.sender_id !== myId()">
+          <div class="bubble">
+            <p>{{ msg.body }}</p>
+            <span class="msg-time">{{ msg.created_at | timeAgo }}</span>
+          </div>
+        </div>
+      }
+      @if (messages().length === 0) {
+        <div class="empty-chat">
+          <p>👋 Küldj egy üzenetet! (Vagy egy harapást...)</p>
+        </div>
+      }
+    }
+  </div>
+
+  <div class="chat-input">
+    <input [formControl]="messageCtrl" placeholder="Írj üzenetet..." (keyup.enter)="sendMessage()">
+    <button class="send-btn" (click)="sendMessage()" [disabled]="!messageCtrl.value?.trim()">➤</button>
+  </div>
+
+  @if (eatMessage()) {
+    <div class="eat-overlay" (click)="eatMessage.set('')">
+      <div class="eat-popup animate-in">
+        <span>🍖</span>
+        <p>{{ eatMessage() }}</p>
+      </div>
+    </div>
+  }
+</div>

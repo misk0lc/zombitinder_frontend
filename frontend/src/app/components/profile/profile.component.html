@@ -1,0 +1,95 @@
+<div class="profile-page">
+  <div class="profile-card animate-in">
+    @if (loading()) {
+      <div class="loader"><div class="spinner"></div></div>
+    } @else if (!hasProfile()) {
+      <div class="profile-header">
+        <span class="profile-icon">🧟</span>
+        <h1>Profil létrehozása</h1>
+        <p>Ki vagy te a zombi-apokalipszisben?</p>
+      </div>
+      @if (error()) {
+        <div class="error-box">{{ error() }}</div>
+      }
+      @if (success()) {
+        <div class="success-box">{{ success() }}</div>
+      }
+      <form [formGroup]="createForm" (ngSubmit)="onCreate()">
+        <div class="form-group">
+          <label>Típus</label>
+          <div class="type-selector">
+            <button type="button" class="type-btn" [class.active]="createForm.get('type')?.value === 'zombie'" (click)="createForm.patchValue({type: 'zombie'})">
+              🧟 Zombi
+            </button>
+            <button type="button" class="type-btn survivor" [class.active]="createForm.get('type')?.value === 'survivor'" (click)="createForm.patchValue({type: 'survivor'})">
+              🏃 Túlélő
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Becenév</label>
+          <input type="text" formControlName="nickname" placeholder="Rothadó Ricsi">
+        </div>
+        <div class="form-group">
+          <label>Bio</label>
+          <textarea formControlName="bio" placeholder="Friss húst keresek..." rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Profilkép URL</label>
+          <input type="text" formControlName="image_url" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label>Kor</label>
+          <input type="number" formControlName="age" placeholder="42">
+        </div>
+        <button type="submit" class="btn-primary" [disabled]="saving()">
+          {{ saving() ? 'Mentés...' : 'Profil létrehozása' }}
+        </button>
+      </form>
+    } @else {
+      <div class="profile-header">
+        <div class="avatar-wrapper">
+          <img [src]="profile()?.image_url || 'https://api.dicebear.com/7.x/bottts-neutral/svg?seed=' + profile()?.nickname" alt="">
+        </div>
+        <h1>{{ profile()?.nickname }}</h1>
+        <div class="profile-badges">
+          <span class="badge" [class.zombie]="profile()?.type === 'zombie'" [class.survivor]="profile()?.type === 'survivor'">
+            {{ profile()?.type === 'zombie' ? '🧟 Zombi' : '🏃 Túlélő' }}
+          </span>
+          <span class="badge status" [class.undead]="profile()?.status === 'undead'" [class.alive]="profile()?.status === 'alive'" [class.dead]="profile()?.status === 'dead'">
+            {{ profile()?.status === 'undead' ? '💀 Élőhalott' : profile()?.status === 'alive' ? '💚 Életben' : '☠️ Halott' }}
+          </span>
+        </div>
+      </div>
+
+      @if (error()) {
+        <div class="error-box">{{ error() }}</div>
+      }
+      @if (success()) {
+        <div class="success-box">{{ success() }}</div>
+      }
+
+      <form [formGroup]="editForm" (ngSubmit)="onUpdate()">
+        <div class="form-group">
+          <label>Becenév</label>
+          <input type="text" formControlName="nickname">
+        </div>
+        <div class="form-group">
+          <label>Bio</label>
+          <textarea formControlName="bio" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Profilkép URL</label>
+          <input type="text" formControlName="image_url">
+        </div>
+        <div class="form-group">
+          <label>Kor</label>
+          <input type="number" formControlName="age">
+        </div>
+        <button type="submit" class="btn-primary" [disabled]="saving()">
+          {{ saving() ? 'Mentés...' : 'Profil mentése' }}
+        </button>
+      </form>
+    }
+  </div>
+</div>

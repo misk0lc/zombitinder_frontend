@@ -1,0 +1,119 @@
+.profile-page {
+  display: flex; justify-content: center; padding: 1.5rem;
+  min-height: calc(100vh - 60px);
+}
+
+.profile-card {
+  background: rgba(42, 16, 32, 0.92);
+  border: 1px solid rgba(200, 24, 74, 0.25);
+  border-radius: 24px;
+  padding: 2.5rem;
+  width: 100%; max-width: 480px;
+  align-self: flex-start;
+}
+
+.profile-header {
+  text-align: center; margin-bottom: 2rem;
+
+  .profile-icon { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+  h1 { color: #F5E6E8; margin: 0 0 0.5rem; font-size: 1.5rem; }
+  p { color: #C49AA0; margin: 0; }
+}
+
+.avatar-wrapper {
+  width: 100px; height: 100px; margin: 0 auto 1rem; border-radius: 50%;
+  overflow: hidden; border: 3px solid rgba(200, 24, 74, 0.3);
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.profile-badges {
+  display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.75rem;
+}
+
+.badge {
+  padding: 0.3rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500;
+
+  &.zombie { background: rgba(200, 24, 74, 0.15); color: #F08878; }
+  &.survivor { background: rgba(123, 82, 160, 0.15); color: #C49AA0; }
+  &.undead { background: rgba(200, 24, 74, 0.15); color: #F08878; }
+  &.alive { background: rgba(123, 82, 160, 0.15); color: #C49AA0; }
+  &.dead {
+    background: rgba(50, 40, 35, 0.6); color: #8A8078;
+    text-decoration: line-through; letter-spacing: 0.03em;
+    border: 1px solid rgba(138, 128, 120, 0.25);
+  }
+}
+
+.type-selector { display: flex; gap: 0.75rem; }
+
+.type-btn {
+  flex: 1; padding: 0.85rem;
+  background: rgba(58, 24, 40, 0.6);
+  border: 2px solid rgba(200, 24, 74, 0.2);
+  border-radius: 14px;
+  color: #C49AA0; font-size: 1rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+
+  &.active { border-color: #C8184A; color: #F08878; background: rgba(200, 24, 74, 0.1); }
+  &.survivor.active { border-color: #7B52A0; color: #C49AA0; background: rgba(123, 82, 160, 0.1); }
+}
+
+.error-box {
+  background: rgba(200, 24, 74, 0.15); border: 1px solid rgba(200, 24, 74, 0.3);
+  color: #F08878; padding: 0.75rem 1rem; border-radius: 12px; margin-bottom: 1rem; font-size: 0.875rem;
+}
+
+.success-box {
+  background: rgba(240, 136, 120, 0.12); border: 1px solid rgba(240, 136, 120, 0.3);
+  color: #F4AEA0; padding: 0.75rem 1rem; border-radius: 12px; margin-bottom: 1rem; font-size: 0.875rem;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+
+  label { display: block; color: #F4AEA0; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.4rem; }
+
+  input, textarea {
+    width: 100%; padding: 0.75rem 1rem;
+    background: rgba(58, 24, 40, 0.8);
+    border: 1px solid rgba(200, 24, 74, 0.25);
+    border-radius: 12px; color: #F5E6E8; font-size: 0.95rem;
+    font-family: inherit; box-sizing: border-box;
+    resize: vertical;
+
+    &:focus { outline: none; border-color: #C8184A; }
+  }
+}
+
+.btn-primary {
+  width: 100%; padding: 0.85rem;
+  background: #C8184A;
+  color: white; border: none; border-radius: 14px;
+  font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s;
+
+  &:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(200, 24, 74, 0.4); }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+.loader {
+  text-align: center; padding: 3rem;
+
+  .spinner {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(200, 24, 74, 0.2);
+    border-top-color: #C8184A;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto;
+  }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.animate-in { animation: slideUp 0.4s ease-out; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

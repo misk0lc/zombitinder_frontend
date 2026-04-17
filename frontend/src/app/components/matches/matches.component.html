@@ -1,0 +1,28 @@
+<div class="matches-page">
+  <h1 class="page-title animate-in">💘 Matchjeid</h1>
+  @if (loading()) {
+    <div class="loader"><div class="spinner"></div></div>
+  } @else if (matches().length === 0) {
+    <div class="empty-state animate-in">
+      <span>🪦</span>
+      <h2>Még nincs matched</h2>
+      <p>Swipe-olj tovább, hátha valaki harap!</p>
+    </div>
+  } @else {
+    <div class="match-grid">
+      @for (match of matches(); track match.match_id) {
+        <div class="match-card animate-in" (click)="openChat(match.match_id)">
+          <div class="match-avatar">
+            <img [src]="match.other_user.profile?.image_url || 'https://api.dicebear.com/7.x/bottts-neutral/svg?seed=' + match.other_user.name" [alt]="match.other_user.name">
+            <div class="type-dot" [class.zombie]="match.other_user.profile?.type === 'zombie'" [class.survivor]="match.other_user.profile?.type === 'survivor'"></div>
+          </div>
+          <div class="match-info">
+            <h3>{{ match.other_user.profile?.nickname || match.other_user.name }}</h3>
+            <span class="match-time">{{ match.matched_at | timeAgo }}</span>
+          </div>
+          <span class="arrow">💬</span>
+        </div>
+      }
+    </div>
+  }
+</div>
